@@ -26,9 +26,9 @@ const router = createRouter({
       meta: { guestOnly: true },
     },
     {
-      path: '/me',
-      name: 'me',
-      component: () => import('@/views/MeView.vue'),
+      path: '/home',
+      name: 'home',
+      component: () => import('@/views/HomeView.vue'),
       meta: { requiresAuth: true },
     },
   ],
@@ -37,7 +37,7 @@ const router = createRouter({
 router.beforeEach((to) => {
   const auth = useAuthStore()
   if (to.meta.requiresAuth && !auth.isLoggedIn) return { name: 'login' }
-  if (to.meta.guestOnly && auth.isLoggedIn) return { name: 'me' }
+  if (to.meta.guestOnly && auth.isLoggedIn) return { name: 'home' }
 })
 
 export default router
