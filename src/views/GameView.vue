@@ -233,8 +233,15 @@ onUnmounted(() => {
         >
           <div class="player__identity">
             <i :style="{ background: player.avatar_color || '#5b3a8e' }" />
-            <div><b>{{ player.name }}</b><span>{{ player.id === room.host_id ? 'HOST' : player.id === auth.user?.id ? 'YOU' : 'PLAYER' }}</span></div>
+            <div><b>{{ player.name }}</b><span>{{ player.is_bot ? 'BOT' : player.id === room.host_id ? 'HOST' : player.id === auth.user?.id ? 'YOU' : 'PLAYER' }}</span></div>
           </div>
+          <button
+            v-if="room.status === 'lobby' && isHost && player.is_bot"
+            type="button"
+            class="player__remove"
+            title="Remove bot"
+            @click="sendCommand('remove_bot', { player_id: player.id })"
+          >×</button>
           <div v-if="room.status !== 'lobby'" class="player__cards">
             <template v-if="playerCards(player).length">
               <PlayingCard v-for="(card, index) in playerCards(player)" :key="index" :card="card" compact />
@@ -274,6 +281,11 @@ onUnmounted(() => {
           >
             {{ currentPlayer?.ready ? 'CANCEL READY' : 'I AM READY' }}
           </GothicButton>
+          <GothicButton
+            v-if="isHost && room.players.length < room.max_players"
+            variant="outline"
+            @click="sendCommand('add_bot')"
+          >ADD BOT</GothicButton>
           <GothicButton v-if="isHost" :disabled="!allReady" @click="sendCommand('start_game')">BEGIN THE RITUAL</GothicButton>
         </template>
 
@@ -481,6 +493,21 @@ onUnmounted(() => {
   &__state, &__seal { display: block; margin-top: 18px; font-size: 9px; letter-spacing: 0.17em; color: #806e54; }
   &__state.is-ready, &__seal { color: #73a486; }
   &__chip { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 27px; height: 27px; color: #f0ddb8; border: 2px dashed #c29a5b; border-radius: 50%; background: #563876; }
+  &__remove {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 0 4px;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: #88765d;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:hover { color: #d39a88; }
+  }
   &__hand { margin: 9px 0 0; font-size: 9px; text-align: center; letter-spacing: 0.1em; color: $gold; }
 }
 

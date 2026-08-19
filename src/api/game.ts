@@ -20,6 +20,7 @@ export interface GamePlayer {
   id: number
   name: string
   avatar_color: string
+  is_bot?: boolean
   ready: boolean
   chip?: number
   confirmed: boolean
