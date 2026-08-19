@@ -77,7 +77,7 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
     width: 100%;
     max-width: 560px;
     min-height: min(900px, calc(100vh - 28px));
-    padding: 112px 86px 58px;
+    padding: 88px 86px 58px;
     background: url('@/assets/art/login-panel-frame.png') center / 100% 100% no-repeat;
     filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.78));
   }
@@ -167,7 +167,7 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
 
     &__panel {
       min-height: 850px;
-      padding: 102px 48px 52px;
+      padding: 80px 48px 52px;
       background-size: 116% 100%;
     }
 
