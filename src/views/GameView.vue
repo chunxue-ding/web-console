@@ -13,6 +13,7 @@ import {
 } from '@/api/game'
 import GothicButton from '@/components/gothic/GothicButton.vue'
 import PlayingCard from '@/components/game/PlayingCard.vue'
+import threePlayerComplete from '@/assets/game-source/three-player-complete.png'
 import threePlayerTable from '@/assets/game-source/three-player-table.png'
 import { useAuthStore } from '@/stores/auth'
 
@@ -232,9 +233,8 @@ onUnmounted(() => {
       </div>
 
       <div class="vault-panel">
-        <span>金库区</span>
-        <b>{{ room.vaults }}</b>
-        <small>VAULTS OPENED</small>
+        <img :src="threePlayerComplete" alt="" />
+        <div><b>{{ room.vaults }}</b><small>/ 3 VAULTS</small></div>
       </div>
 
       <div class="table-status">
@@ -556,17 +556,37 @@ onUnmounted(() => {
   position: absolute;
   top: 14.1%;
   left: 2.2%;
-  display: grid;
-  place-items: center;
   width: 16.3%;
   height: 23.5%;
-  border: 1px solid #74562f;
-  background: radial-gradient(circle at 50% 45%, rgba(88, 62, 31, 0.65), rgba(3, 13, 13, 0.92) 66%);
-  box-shadow: inset 0 0 0 4px rgba(6, 12, 11, 0.9), inset 0 0 0 5px rgba(134, 98, 49, 0.55);
+  overflow: hidden;
 
-  span { align-self: end; font-size: clamp(9px, 1.15vw, 19px); letter-spacing: 0.18em; color: #cfae7b; }
-  b { font-size: clamp(28px, 5vw, 76px); color: #dfc084; text-shadow: 0 0 20px rgba(170, 116, 42, 0.5); }
-  small { align-self: start; font-size: clamp(6px, 0.52vw, 9px); letter-spacing: 0.18em; color: #867354; }
+  > img {
+    position: absolute;
+    top: -60%;
+    left: -13.5%;
+    width: 613.5%;
+    height: 425.5%;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  > div {
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+    left: 8%;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 7%;
+    min-height: 31%;
+    padding-top: 3%;
+    color: #dfc084;
+    background: #021110;
+  }
+
+  b { font-size: clamp(18px, 2.5vw, 42px); font-weight: 400; text-shadow: 0 0 16px rgba(170, 116, 42, 0.5); }
+  small { font-size: clamp(6px, 0.55vw, 9px); letter-spacing: 0.12em; color: #99815c; }
 }
 
 .table-status {
