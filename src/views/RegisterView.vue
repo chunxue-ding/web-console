@@ -1,37 +1,50 @@
 <script setup lang="ts">
 import RegisterForm from '@/components/auth/RegisterForm.vue'
-import GothicCard from '@/components/gothic/GothicCard.vue'
 </script>
 
 <template>
-  <div class="register-page">
-    <GothicCard class="register-page__card">
-      <h1 class="register-page__title">CTHULHU POKER</h1>
+  <main class="register-page">
+    <h1 class="register-page__title">CTHULHU POKER</h1>
+    <section class="register-page__panel">
       <RegisterForm />
-    </GothicCard>
-  </div>
+    </section>
+  </main>
 </template>
 
 <style lang="scss" scoped>
 .register-page {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  min-height: 100vh;
-  padding: 24px;
+  min-height: 100svh;
+  padding: 25.8svh 0 30px;
+  background: #020707 url('@/assets/login-source/register-background.svg') center top / cover no-repeat fixed;
 
-  &__card {
-    width: 100%;
-    max-width: 420px;
+  &__panel {
+    width: clamp(318px, max(24vw, 42.5svh), 470px);
   }
 
   &__title {
-    margin: 0 0 26px;
-    font-size: 32px;
-    letter-spacing: 0.16em;
-    text-align: center;
-    color: $gold;
-    @include gold-glow(8px, 0.45);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 620px) {
+    padding-top: 25.8svh;
+
+    &__panel {
+      width: min(calc(100% - 44px), max(42.5svh, 318px));
+    }
   }
 }
 </style>

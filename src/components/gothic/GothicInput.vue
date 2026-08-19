@@ -7,7 +7,14 @@ const props = withDefaults(
     placeholder?: string
     type?: 'text' | 'password'
     error?: string
-    art?: 'email' | 'password' | 'invite'
+    art?:
+      | 'email'
+      | 'password'
+      | 'invite'
+      | 'register-email'
+      | 'register-password'
+      | 'register-confirm'
+      | 'register-invite'
   }>(),
   { label: '', placeholder: '', type: 'text', error: '', art: undefined },
 )
@@ -238,6 +245,35 @@ const fieldMark = computed(() => {
   &.is-art-invite .gothic-input__box {
     background-image: url('@/assets/login-source/input-invite.png');
     background-size: 112% 285%;
+  }
+
+  &.is-art-register-email,
+  &.is-art-register-password,
+  &.is-art-register-confirm,
+  &.is-art-register-invite {
+    margin-bottom: clamp(10px, 1.7svh, 16px);
+  }
+
+  &.is-art-register-email .gothic-input__box {
+    background-image: url('@/assets/login-source/register-email-field.svg?v=1');
+  }
+
+  &.is-art-register-password .gothic-input__box {
+    background-image: url('@/assets/login-source/register-password-field.svg?v=1');
+    background-size: 105% 116%;
+    clip-path: polygon(2% 0, 98% 0, 100% 12%, 100% 88%, 98% 100%, 2% 100%, 0 88%, 0 12%);
+  }
+
+  &.is-art-register-confirm .gothic-input__box {
+    background-image: url('@/assets/login-source/register-confirm-field.svg?v=1');
+    background-size: 105% 116%;
+    clip-path: polygon(2% 0, 98% 0, 100% 12%, 100% 88%, 98% 100%, 2% 100%, 0 88%, 0 12%);
+  }
+
+  &.is-art-register-invite .gothic-input__box {
+    background-image: url('@/assets/login-source/register-invite-field.svg?v=1');
+    background-size: 110% 132%;
+    clip-path: polygon(4% 0, 96% 0, 100% 16%, 100% 84%, 96% 100%, 4% 100%, 0 84%, 0 16%);
   }
 
 }

@@ -5,7 +5,7 @@ withDefaults(
     loading?: boolean
     disabled?: boolean
     block?: boolean
-    art?: 'sign-in' | 'invite'
+    art?: 'sign-in' | 'invite' | 'register'
   }>(),
   { variant: 'solid', loading: false, disabled: false, block: false, art: undefined },
 )
@@ -159,6 +159,15 @@ withDefaults(
 
   &.is-art-invite {
     background-image: url('@/assets/login-source/button-invite.png');
+  }
+
+  &.is-art-register {
+    display: flex;
+    width: 84%;
+    margin-inline: auto;
+    background-image: url('@/assets/login-source/register-submit-button.svg?v=1');
+    background-size: 116% 142%;
+    clip-path: polygon(4% 0, 96% 0, 100% 14%, 100% 86%, 96% 100%, 4% 100%, 0 86%, 0 14%);
   }
 
 }

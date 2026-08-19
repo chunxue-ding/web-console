@@ -12,15 +12,16 @@ import { validEmail, validPassword } from '@/utils/validate'
 const router = useRouter()
 const auth = useAuthStore()
 
-const form = reactive({ email: '', password: '', inviteCode: '' })
-const errors = reactive({ email: '', password: '', inviteCode: '', form: '' })
+const form = reactive({ email: '', password: '', confirmPassword: '', inviteCode: '' })
+const errors = reactive({ email: '', password: '', confirmPassword: '', inviteCode: '', form: '' })
 const loading = ref(false)
 
 async function submit(): Promise<void> {
   errors.email = validEmail(form.email) ? '' : '请输入正确的邮箱'
   errors.password = validPassword(form.password) ? '' : '密码至少 8 位'
+  errors.confirmPassword = form.confirmPassword === form.password ? '' : '两次输入的密码不一致'
   errors.inviteCode = form.inviteCode.trim() === '' ? '请输入邀请码' : ''
-  if (errors.email || errors.password || errors.inviteCode) return
+  if (errors.email || errors.password || errors.confirmPassword || errors.inviteCode) return
 
   loading.value = true
   errors.form = ''
@@ -38,18 +39,28 @@ async function submit(): Promise<void> {
 
 <template>
   <section class="register-form">
-    <h2 class="register-form__title">CREATE YOUR ACCOUNT</h2>
+    <h2 class="register-form__title">Create your account</h2>
 
-    <GothicInput v-model="form.email" label="EMAIL" placeholder="Email" :error="errors.email" />
+    <GothicInput v-model="form.email" art="register-email" label="EMAIL" placeholder="Email" :error="errors.email" />
     <GothicInput
       v-model="form.password"
+      art="register-password"
       label="PASSWORD"
       type="password"
-      placeholder="At least 8 characters"
+      placeholder="Password"
       :error="errors.password"
     />
     <GothicInput
+      v-model="form.confirmPassword"
+      art="register-confirm"
+      label="CONFIRM PASSWORD"
+      type="password"
+      placeholder="Confirm Password"
+      :error="errors.confirmPassword"
+    />
+    <GothicInput
       v-model="form.inviteCode"
+      art="register-invite"
       label="INVITATION CODE"
       placeholder="Invitation Code"
       :error="errors.inviteCode"
@@ -57,7 +68,7 @@ async function submit(): Promise<void> {
 
     <p v-if="errors.form" class="register-form__form-error">{{ errors.form }}</p>
 
-    <GothicButton block :loading="loading" @click="submit">REGISTER</GothicButton>
+    <GothicButton art="register" block :loading="loading" @click="submit">REGISTER</GothicButton>
 
     <p class="register-form__back">
       Already registered?
@@ -69,13 +80,15 @@ async function submit(): Promise<void> {
 <style lang="scss" scoped>
 .register-form {
   &__title {
-    margin: 0 0 18px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-align: center;
-    color: $gold;
-    @include gold-glow(4px, 0.25);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   &__form-error {
@@ -86,16 +99,21 @@ async function submit(): Promise<void> {
   }
 
   &__back {
-    margin: 18px 0 0;
-    font-size: 13px;
+    margin: clamp(24px, 3.6svh, 36px) 0 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(13px, 1.05vw, 16px);
     text-align: center;
+    color: #c8b294;
+    text-shadow: 0 2px 3px #000;
 
     a {
-      font-style: italic;
-      color: $text-muted;
+      color: $gold;
+      text-decoration: none;
 
-      &:hover {
-        color: $gold;
+      &:hover,
+      &:focus-visible {
+        color: $gold-bright;
+        text-decoration: underline;
       }
     }
   }
