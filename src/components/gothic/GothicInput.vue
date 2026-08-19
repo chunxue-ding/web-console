@@ -168,29 +168,22 @@ const fieldMark = computed(() => {
     .gothic-input__box {
       position: relative;
       min-height: 54px;
-      background:
-        radial-gradient(90% 140% at 50% 50%, rgba(27, 35, 31, 0.96), rgba(6, 10, 9, 0.99)),
-        repeating-linear-gradient(125deg, rgba(187, 143, 77, 0.04) 0 2px, transparent 2px 7px);
-      border: 1px solid #9c7643;
-      clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
-      box-shadow:
-        inset 0 0 0 2px #15110d,
-        inset 0 0 0 3px rgba(194, 151, 83, 0.42),
-        inset 0 0 22px #000,
-        0 5px 12px rgba(0, 0, 0, 0.58);
+      background-position: center;
+      background-size: 100% 285%;
+      border: 0;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.58);
     }
 
     .gothic-input__box:focus-within {
-      filter: brightness(1.14);
-      box-shadow: 0 0 0 1px rgba(218, 174, 102, 0.72), 0 5px 14px rgba(0, 0, 0, 0.68);
+      filter: brightness(1.14) drop-shadow(0 0 4px rgba(218, 174, 102, 0.46));
+      box-shadow: none;
     }
 
     .gothic-input__mark {
       flex: 0 0 17%;
+      visibility: hidden;
       width: auto;
-      font-size: 17px;
-      color: #a98755;
-      border-right: 1px solid rgba(162, 124, 69, 0.42);
+      border: 0;
     }
 
     .gothic-input__field {
@@ -200,7 +193,7 @@ const fieldMark = computed(() => {
       padding: 5px 10px;
       font-size: 13px;
       color: #c7b28d;
-      background: transparent;
+      background: rgba(8, 12, 11, 0.94);
       border: 0;
 
       &::placeholder {
@@ -213,13 +206,27 @@ const fieldMark = computed(() => {
       width: 16%;
       margin-right: 2%;
       padding: 0;
-      color: #9f7c48;
+      color: transparent;
     }
 
     .gothic-input__error {
       margin-top: 2px;
       font-size: 10px;
     }
+  }
+
+  &.is-art-email .gothic-input__box {
+    background-image: url('@/assets/login-source/input-email.png');
+  }
+
+  &.is-art-password .gothic-input__box {
+    background-image: url('@/assets/login-source/input-password.png');
+    background-size: 112% 285%;
+  }
+
+  &.is-art-invite .gothic-input__box {
+    background-image: url('@/assets/login-source/input-invite.png');
+    background-size: 112% 285%;
   }
 
 }

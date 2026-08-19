@@ -102,22 +102,21 @@ withDefaults(
 
   &.is-art {
     min-height: 62px;
-    padding: 10px 30px;
-    font-size: 15px;
-    color: #e6d4af;
-    background:
-      radial-gradient(90% 150% at 50% 20%, rgba(102, 65, 126, 0.72), transparent 58%),
-      linear-gradient(180deg, #32243a, #1a1320);
-    border: 2px solid #977244;
-    border-radius: 2px;
-    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
-    box-shadow:
-      inset 0 0 0 2px #100c10,
-      inset 0 0 0 3px rgba(207, 164, 95, 0.4),
-      inset 0 0 25px rgba(0, 0, 0, 0.78),
-      0 7px 14px rgba(0, 0, 0, 0.56);
+    padding: 0;
+    font-size: 0;
+    color: transparent;
+    background-color: transparent;
+    background-position: center;
+    background-size: 110% 155%;
+    border: 0;
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.56);
     filter: brightness(0.94);
     transition: filter 180ms ease-out, transform 180ms ease-out;
+
+    &::before,
+    &::after {
+      display: none;
+    }
 
     &:hover:not(:disabled),
     &:focus-visible {
@@ -141,6 +140,14 @@ withDefaults(
       background: rgba(12, 8, 16, 0.76);
       border-radius: 50%;
     }
+  }
+
+  &.is-art-sign-in {
+    background-image: url('@/assets/login-source/button-sign-in.png');
+  }
+
+  &.is-art-invite {
+    background-image: url('@/assets/login-source/button-invite.png');
   }
 
 }
