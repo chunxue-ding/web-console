@@ -33,7 +33,23 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .home-page {
+  position: relative;
   min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 30% at 50% 30%, rgba(15, 44, 42, 0.25), transparent),
+    #030a0a;
+  border: 10px solid #050b0b;
+  box-shadow: inset 0 0 0 1px #73552f;
+
+  &::before {
+    position: absolute;
+    inset: 14px;
+    z-index: 20;
+    pointer-events: none;
+    content: '';
+    border: 1px solid rgba(140, 102, 53, 0.58);
+  }
 
   &__error {
     margin: 0;
@@ -41,6 +57,14 @@ onMounted(async () => {
     font-size: 13px;
     text-align: center;
     color: $error;
+  }
+
+  @media (max-width: 700px) {
+    border-width: 4px;
+
+    &::before {
+      display: none;
+    }
   }
 }
 </style>

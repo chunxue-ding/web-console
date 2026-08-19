@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     label?: string
     placeholder?: string
@@ -13,12 +13,18 @@ withDefaults(
 
 const model = defineModel<string>({ default: '' })
 const showPwd = ref(false)
+const fieldMark = computed(() => {
+  if (props.type === 'password') return '♜'
+  if (props.label.toLowerCase().includes('invitation')) return '✥'
+  return '♙'
+})
 </script>
 
 <template>
   <div class="gothic-input" :class="{ 'is-error': !!error }">
     <label v-if="label" class="gothic-input__label">{{ label }}</label>
     <div class="gothic-input__box">
+      <span class="gothic-input__mark" aria-hidden="true">{{ fieldMark }}</span>
       <input
         v-model="model"
         class="gothic-input__field"
@@ -84,16 +90,33 @@ const showPwd = ref(false)
   &__box {
     display: flex;
     align-items: center;
-    background: $input-bg;
-    border: 1.5px solid $gold-dim;
-    border-radius: 4px;
+    min-height: 48px;
+    background:
+      linear-gradient(rgba(232, 220, 200, 0.88), rgba(213, 196, 166, 0.94)),
+      repeating-linear-gradient(135deg, rgba(76, 53, 28, 0.08) 0 2px, transparent 2px 5px);
+    border: 2px solid #6f522d;
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 2px rgba(245, 227, 191, 0.4),
+      0 2px 0 #17110c,
+      0 0 0 1px #b18a4d;
     @include focus-gold;
+  }
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    align-self: stretch;
+    color: #2a2016;
+    border-right: 1px solid rgba(75, 53, 29, 0.38);
+    font-size: 18px;
   }
 
   &__field {
     flex: 1;
     width: 100%;
-    padding: 10px 12px;
+    padding: 11px 12px;
     border: none;
     outline: none;
     background: transparent;
@@ -102,7 +125,7 @@ const showPwd = ref(false)
     font-size: 14px;
 
     &::placeholder {
-      color: rgba(42, 36, 29, 0.45);
+      color: rgba(42, 36, 29, 0.62);
       font-style: italic;
     }
   }

@@ -1,25 +1,29 @@
 <script setup lang="ts">
+import cosmicArt from '@/assets/art/feature-cosmic.png'
+import mythosArt from '@/assets/art/feature-mythos.png'
+import sanityArt from '@/assets/art/feature-sanity.png'
+
 interface Feature {
   title: string
   text: string
-  icon: 'cards' | 'eye' | 'book'
+  image: string
 }
 
 const FEATURES: Feature[] = [
   {
     title: 'COSMIC HORROR POKER',
-    text: 'Classic poker with a twisted twist—play against eldritch opponents and win (or lose) your mind.',
-    icon: 'cards',
+    text: 'Classic poker with a chilling twist. Eldritch events, rituals, and unstable realities.',
+    image: cosmicArt,
   },
   {
     title: 'SANITY IS YOUR CURRENCY',
-    text: 'Manage your sanity, bluff your foes, and the game will test you.',
-    icon: 'eye',
+    text: 'Manage your Sanity. Lose it all, and the game may lose you.',
+    image: sanityArt,
   },
   {
     title: 'UNVEIL THE MYTHOS',
-    text: 'Discover hidden lore and ancient secrets as you play—every hand reveals a piece of the puzzle.',
-    icon: 'book',
+    text: 'Discover forbidden lore and awaken powers beyond comprehension.',
+    image: mythosArt,
   },
 ]
 </script>
@@ -27,51 +31,8 @@ const FEATURES: Feature[] = [
 <template>
   <section class="features" aria-label="Game features">
     <article v-for="feature in FEATURES" :key="feature.title" class="features__card">
-      <span class="features__icon" aria-hidden="true">
-        <svg
-          v-if="feature.icon === 'cards'"
-          viewBox="0 0 24 24"
-          width="30"
-          height="30"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <rect x="3" y="5" width="11" height="15" rx="1.5" />
-          <path d="M16 3.5 21 5l-3 14" />
-        </svg>
-        <svg
-          v-else-if="feature.icon === 'eye'"
-          viewBox="0 0 24 24"
-          width="30"
-          height="30"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
-        <svg
-          v-else
-          viewBox="0 0 24 24"
-          width="30"
-          height="30"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-        </svg>
-      </span>
       <h2 class="features__title">{{ feature.title }}</h2>
+      <img class="features__art" :src="feature.image" alt="" />
       <p class="features__text">{{ feature.text }}</p>
     </article>
   </section>
@@ -81,9 +42,9 @@ const FEATURES: Feature[] = [
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  max-width: 1080px;
-  padding: 56px 24px 72px;
+  gap: 16px;
+  max-width: 1380px;
+  padding: 12px 24px 34px;
   margin: 0 auto;
 
   @media (max-width: 860px) {
@@ -91,11 +52,15 @@ const FEATURES: Feature[] = [
   }
 
   &__card {
-    padding: 30px 24px;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    padding: 18px 24px 22px;
     text-align: center;
-    background: rgba(42, 36, 29, 0.6);
-    border: 1px solid $gold-dim;
-    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(3, 15, 15, 0.94), rgba(3, 10, 10, 0.99));
+    border: 2px solid #6e522e;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 3px rgba(7, 6, 4, 0.78), inset 0 0 30px #000;
     transition: border-color 0.2s, box-shadow 0.2s;
 
     &:hover {
@@ -104,24 +69,30 @@ const FEATURES: Feature[] = [
     }
   }
 
-  &__icon {
-    display: inline-flex;
-    margin-bottom: 14px;
-    color: $gold;
+  &__title {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 4px;
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    color: #d7bc87;
+    text-shadow: 0 2px 5px #000;
   }
 
-  &__title {
-    margin: 0 0 10px;
-    font-size: 15px;
-    letter-spacing: 0.14em;
-    color: $gold;
+  &__art {
+    display: block;
+    width: 100%;
+    height: 165px;
+    margin: -4px auto -10px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8));
   }
 
   &__text {
     margin: 0;
     font-size: 13px;
-    line-height: 1.7;
-    color: $text-muted;
+    line-height: 1.45;
+    color: #d8caa8;
   }
 }
 </style>
