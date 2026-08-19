@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import InviteCodeForm from '@/components/auth/InviteCodeForm.vue'
 import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
 </script>
 
@@ -9,16 +8,6 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
     <section class="login-page__panel">
       <div class="login-page__content">
         <PasswordSignInForm />
-
-        <div class="login-page__divider" aria-hidden="true">
-          <span /><i /><span />
-        </div>
-
-        <InviteCodeForm />
-
-        <p class="login-page__register">
-          <RouterLink to="/register">Register a new account</RouterLink>
-        </p>
       </div>
     </section>
   </main>
@@ -33,8 +22,8 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
   align-items: flex-start;
   justify-content: center;
   min-height: 100svh;
-  padding: 23svh 0 18px;
-  background: #020707 url('@/assets/login-source/background.png') center top / cover no-repeat fixed;
+  padding: 36.4svh 0 28px;
+  background: #020707 url('@/assets/login-source/login-background.svg') center top / cover no-repeat fixed;
 
   &__sr-title {
     position: absolute;
@@ -49,8 +38,7 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
   }
 
   &__panel {
-    width: min(32vw, 500px);
-    min-width: 350px;
+    width: clamp(318px, max(24vw, 42.5svh), 470px);
   }
 
   &__content {
@@ -58,62 +46,12 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
     z-index: 2;
   }
 
-  &__divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0 9px;
-
-    span {
-      flex: 1;
-      height: 1px;
-
-      &:first-child {
-        background: linear-gradient(90deg, transparent, $gold-dim);
-      }
-
-      &:last-child {
-        background: linear-gradient(90deg, $gold-dim, transparent);
-      }
-    }
-
-    i {
-      width: 9px;
-      height: 9px;
-      background: #c79e58;
-      box-shadow: 0 0 8px rgba(130, 67, 168, 0.7);
-      transform: rotate(45deg);
-    }
-  }
-
-  &__register {
-    margin: 6px 0 0;
-    font-size: 11px;
-    text-align: center;
-
-    a {
-      font-style: italic;
-      color: $text-muted;
-
-      &:hover {
-        color: $gold;
-      }
-    }
-  }
-
   @media (max-width: 620px) {
-    padding-top: 23svh;
+    padding-top: 36.4svh;
     background-position: center top;
 
     &__panel {
-      width: calc(100% - 64px);
-      min-width: 0;
-    }
-  }
-
-  @media (max-width: 390px) {
-    &__panel {
-      width: calc(100% - 48px);
+      width: min(calc(100% - 44px), max(42.5svh, 318px));
     }
   }
 }

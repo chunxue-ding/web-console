@@ -158,20 +158,28 @@ const fieldMark = computed(() => {
   }
 
   &.is-art {
-    margin-bottom: 8px;
+    margin-bottom: clamp(20px, 2.85svh, 28px);
 
     .gothic-input__label {
-      margin-bottom: 3px;
-      font-size: 10px;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
 
     .gothic-input__box {
       position: relative;
-      min-height: 54px;
+      min-height: 0;
+      aspect-ratio: 6.25 / 1;
       background-position: center;
-      background-size: 100% 285%;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       border: 0;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.58);
+      box-shadow: none;
     }
 
     .gothic-input__box:focus-within {
@@ -188,16 +196,18 @@ const fieldMark = computed(() => {
 
     .gothic-input__field {
       align-self: center;
-      height: 32px;
+      height: 58%;
       margin-right: 4%;
       padding: 5px 10px;
-      font-size: 13px;
-      color: #c7b28d;
-      background: rgba(8, 12, 11, 0.94);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(14px, 1.2vw, 19px);
+      color: #d0baa0;
+      background: transparent;
       border: 0;
 
       &::placeholder {
-        color: rgba(186, 163, 123, 0.66);
+        color: rgba(208, 186, 160, 0.72);
+        font-style: normal;
       }
     }
 
@@ -216,12 +226,13 @@ const fieldMark = computed(() => {
   }
 
   &.is-art-email .gothic-input__box {
-    background-image: url('@/assets/login-source/input-email.png');
+    background-image: url('@/assets/login-source/login-email-field.svg?v=3');
   }
 
   &.is-art-password .gothic-input__box {
-    background-image: url('@/assets/login-source/input-password.png');
-    background-size: 112% 285%;
+    background-image: url('@/assets/login-source/login-password-field.svg?v=3');
+    background-size: 107% 116%;
+    clip-path: polygon(3% 0, 97% 0, 100% 12%, 100% 88%, 97% 100%, 3% 100%, 0 88%, 0 12%);
   }
 
   &.is-art-invite .gothic-input__box {

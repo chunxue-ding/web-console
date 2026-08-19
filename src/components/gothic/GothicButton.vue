@@ -101,13 +101,20 @@ withDefaults(
   }
 
   &.is-art {
-    min-height: 62px;
+    min-height: 0;
+    aspect-ratio: 4.75 / 1;
     padding: 0;
-    font-size: 0;
-    color: transparent;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(20px, 1.8vw, 28px);
+    font-weight: 500;
+    color: #e5cf91;
+    text-shadow:
+      0 2px 2px #130a16,
+      0 0 5px rgba(119, 72, 141, 0.7);
     background-color: transparent;
     background-position: center;
-    background-size: 110% 155%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     border: 0;
     box-shadow: 0 7px 14px rgba(0, 0, 0, 0.56);
     filter: brightness(0.94);
@@ -143,7 +150,10 @@ withDefaults(
   }
 
   &.is-art-sign-in {
-    background-image: url('@/assets/login-source/button-sign-in.png');
+    width: 84%;
+    margin-inline: auto;
+    background-image: url('@/assets/login-source/login-submit-button.svg?v=3');
+    background-size: 106% 112%;
   }
 
   &.is-art-invite {
