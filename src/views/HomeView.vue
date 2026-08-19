@@ -12,7 +12,7 @@ const loadError = ref('')
 const logoutLoading = ref(false)
 const comingSoon = ref('')
 
-const NAV_ITEMS = ['HOME', 'ABOUT', 'GAMEPLAY', 'LORE', 'NEWS', 'CONTACT'] as const
+const NAV_ITEMS = ['HOME', 'ABOUT', 'GAMEPLAY', 'LORE'] as const
 
 onMounted(async () => {
   if (!auth.isLoggedIn) return
@@ -63,8 +63,7 @@ async function onLogout(): Promise<void> {
       </RouterLink>
 
       <div class="home-page__account">
-        <i class="home-page__avatar" :style="{ background: auth.user?.avatar_color || '#5b3a8e' }" />
-        <span class="home-page__name">{{ auth.user?.name ?? '' }}</span>
+        <span class="home-page__name">{{ auth.user?.name || 'PLAYER' }}</span>
         <button type="button" class="home-page__logout" :disabled="logoutLoading" @click="onLogout">
           {{ logoutLoading ? '…' : 'LOGOUT' }}
         </button>
@@ -143,8 +142,6 @@ async function onLogout(): Promise<void> {
     &:nth-child(2) { left: 18.2%; }
     &:nth-child(3) { left: 27.2%; width: 9%; }
     &:nth-child(4) { left: 64.5%; }
-    &:nth-child(5) { left: 73%; }
-    &:nth-child(6) { left: 81%; width: 8%; }
   }
 
   &__enter {
@@ -156,25 +153,20 @@ async function onLogout(): Promise<void> {
 
   &__account {
     position: absolute;
-    top: 11.4%;
-    right: 1.8%;
+    top: 2.25%;
+    left: 71.4%;
     z-index: 3;
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 7px;
-    font-size: clamp(8px, 0.72vw, 11px);
+    justify-content: space-around;
+    width: 19.6%;
+    height: 6.2%;
+    gap: 4%;
+    padding: 0 1.1%;
+    font-size: clamp(7px, 0.68vw, 11px);
+    letter-spacing: 0.1em;
     color: #c8b894;
-    background: rgba(2, 9, 9, 0.78);
-    border: 1px solid rgba(154, 113, 59, 0.64);
-  }
-
-  &__avatar {
-    width: 10px;
-    height: 10px;
-    border: 1px solid #c29a59;
-    border-radius: 50%;
-    box-shadow: 0 0 6px currentColor;
+    background: linear-gradient(180deg, #07100f 0%, #020807 100%);
   }
 
   &__name {
@@ -185,7 +177,7 @@ async function onLogout(): Promise<void> {
   }
 
   &__logout {
-    padding: 2px 6px;
+    padding: 3px 10px;
     font: inherit;
     letter-spacing: 0.08em;
     color: #d8bd87;
@@ -222,14 +214,11 @@ async function onLogout(): Promise<void> {
   }
 
   @media (max-width: 700px) {
-    &__account {
-      top: calc(100% + 10px);
-      right: 10px;
+    &__name {
+      max-width: 70px;
     }
 
-    &__name {
-      display: none;
-    }
+    &__logout { padding: 2px 5px; }
   }
 }
 </style>
