@@ -5,8 +5,9 @@ withDefaults(
     loading?: boolean
     disabled?: boolean
     block?: boolean
+    art?: 'sign-in' | 'invite'
   }>(),
-  { variant: 'solid', loading: false, disabled: false, block: false },
+  { variant: 'solid', loading: false, disabled: false, block: false, art: undefined },
 )
 </script>
 
@@ -14,7 +15,7 @@ withDefaults(
   <button
     type="button"
     class="gothic-button"
-    :class="[`is-${variant}`, { 'is-block': block }]"
+    :class="[`is-${variant}`, art ? `is-art is-art-${art}` : '', { 'is-block': block }]"
     :disabled="disabled || loading"
   >
     <span v-if="loading" class="gothic-button__spinner" aria-hidden="true" />
@@ -98,6 +99,50 @@ withDefaults(
     border-radius: 50%;
     animation: gothic-button-spin 0.8s linear infinite;
   }
+
+  &.is-art {
+    min-height: 62px;
+    padding: 10px 30px;
+    font-size: 15px;
+    color: #e6d4af;
+    background:
+      radial-gradient(90% 150% at 50% 20%, rgba(102, 65, 126, 0.72), transparent 58%),
+      linear-gradient(180deg, #32243a, #1a1320);
+    border: 2px solid #977244;
+    border-radius: 2px;
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+    box-shadow:
+      inset 0 0 0 2px #100c10,
+      inset 0 0 0 3px rgba(207, 164, 95, 0.4),
+      inset 0 0 25px rgba(0, 0, 0, 0.78),
+      0 7px 14px rgba(0, 0, 0, 0.56);
+    filter: brightness(0.94);
+    transition: filter 180ms ease-out, transform 180ms ease-out;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      filter: brightness(1.14);
+      outline: 1px solid rgba(222, 181, 109, 0.76);
+      outline-offset: 2px;
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .gothic-button__spinner {
+      position: absolute;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      padding: 4px;
+      background: rgba(12, 8, 16, 0.76);
+      border-radius: 50%;
+    }
+  }
+
 }
 
 @keyframes gothic-button-spin {

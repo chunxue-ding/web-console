@@ -40,8 +40,8 @@ async function submit(): Promise<void> {
   <section class="pwd-form">
     <h2 class="pwd-form__title">EMAIL &amp; PASSWORD SIGN IN</h2>
 
-    <GothicInput v-model="form.email" label="EMAIL" placeholder="Email or Username" :error="errors.email" />
-    <GothicInput v-model="form.password" label="PASSWORD" type="password" placeholder="Password" :error="errors.password" />
+    <GothicInput v-model="form.email" art="email" label="EMAIL" placeholder="Email or Username" :error="errors.email" />
+    <GothicInput v-model="form.password" art="password" label="PASSWORD" type="password" placeholder="Password" :error="errors.password" />
 
     <div class="pwd-form__row">
       <a class="pwd-form__forgot" @click="forgotTip = true">Forgot your password?</a>
@@ -50,15 +50,15 @@ async function submit(): Promise<void> {
 
     <p v-if="errors.form" class="pwd-form__form-error">{{ errors.form }}</p>
 
-    <GothicButton block :loading="loading" @click="submit">SIGN IN</GothicButton>
+    <GothicButton art="sign-in" block :loading="loading" @click="submit">SIGN IN</GothicButton>
   </section>
 </template>
 
 <style lang="scss" scoped>
 .pwd-form {
   &__title {
-    margin: 0 0 18px;
-    font-size: 15px;
+    margin: 0 0 9px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-align: center;
@@ -69,11 +69,11 @@ async function submit(): Promise<void> {
   &__row {
     display: flex;
     justify-content: flex-end;
-    margin: -4px 0 12px;
+    margin: -2px 0 5px;
   }
 
   &__forgot {
-    font-size: 12px;
+    font-size: 10px;
     font-style: italic;
     color: $text-muted;
     cursor: pointer;

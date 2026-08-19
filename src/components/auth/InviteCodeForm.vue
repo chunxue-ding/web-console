@@ -39,20 +39,20 @@ async function submit(): Promise<void> {
   <section class="invite-form">
     <h2 class="invite-form__title">INVITATION CODE LOGIN</h2>
 
-    <GothicInput v-model="form.email" label="EMAIL" placeholder="Email" :error="errors.email" />
-    <GothicInput v-model="form.inviteCode" label="INVITATION CODE" placeholder="Invitation Code" :error="errors.inviteCode" />
+    <GothicInput v-model="form.email" art="email" label="EMAIL" placeholder="Email" :error="errors.email" />
+    <GothicInput v-model="form.inviteCode" art="invite" label="INVITATION CODE" placeholder="Invitation Code" :error="errors.inviteCode" />
 
     <p v-if="errors.form" class="invite-form__form-error">{{ errors.form }}</p>
 
-    <GothicButton block :loading="loading" @click="submit">ENTER WITH INVITE</GothicButton>
+    <GothicButton art="invite" block :loading="loading" @click="submit">ENTER WITH INVITE</GothicButton>
   </section>
 </template>
 
 <style lang="scss" scoped>
 .invite-form {
   &__title {
-    margin: 0 0 18px;
-    font-size: 15px;
+    margin: 0 0 9px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-align: center;

@@ -5,14 +5,9 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
 
 <template>
   <main class="login-page">
-    <div class="login-page__sigil" aria-hidden="true" />
+    <h1 class="login-page__sr-title">CTHULHU POKER</h1>
     <section class="login-page__panel">
       <div class="login-page__content">
-        <div class="login-page__brand">
-          <h1 class="login-page__title">CTHULHU</h1>
-          <span>POKER</span>
-        </div>
-
         <PasswordSignInForm />
 
         <div class="login-page__divider" aria-hidden="true">
@@ -32,54 +27,30 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
 <style lang="scss" scoped>
 .login-page {
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  min-height: 100vh;
-  padding: 18px;
-  background:
-    linear-gradient(rgba(3, 7, 7, 0.1), rgba(3, 7, 7, 0.42)),
-    url('@/assets/art/login-background-clean.png') center / cover no-repeat;
+  min-height: 100svh;
+  padding: 23svh 0 18px;
+  background: #020707 url('@/assets/login-source/background.png') center top / cover no-repeat fixed;
 
-  &__sigil {
+  &__sr-title {
     position: absolute;
-    width: min(78vw, 900px);
-    aspect-ratio: 1;
-    border: 2px solid rgba(137, 104, 58, 0.48);
-    border-radius: 50%;
-    box-shadow:
-      inset 0 0 0 22px rgba(60, 43, 26, 0.25),
-      inset 0 0 0 24px rgba(151, 116, 65, 0.3),
-      inset 0 0 80px rgba(0, 0, 0, 0.9),
-      0 0 60px rgba(0, 0, 0, 0.8);
-    opacity: 0.85;
-
-    &::before,
-    &::after {
-      position: absolute;
-      inset: 10%;
-      content: '';
-      border: 1px solid rgba(170, 130, 74, 0.34);
-      border-radius: 50%;
-    }
-
-    &::after {
-      inset: 23%;
-      border-style: dashed;
-      transform: rotate(18deg);
-    }
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   &__panel {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 560px;
-    min-height: min(900px, calc(100vh - 28px));
-    padding: 88px 86px 58px;
-    background: url('@/assets/art/login-panel-frame.png') center / 100% 100% no-repeat;
-    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.78));
+    width: min(32vw, 500px);
+    min-width: 350px;
   }
 
   &__content {
@@ -87,36 +58,11 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
     z-index: 2;
   }
 
-  &__brand {
-    margin: 0 0 36px;
-    text-align: center;
-    transform: translateY(-10px);
-
-    h1 {
-      margin: 0;
-      font-size: clamp(28px, 3.5vw, 40px);
-      letter-spacing: 0.07em;
-      line-height: 0.95;
-      color: #e2d3b1;
-      text-shadow:
-        0 2px 0 #3f2d1e,
-        0 0 10px rgba(213, 177, 109, 0.38);
-    }
-
-    span {
-      display: block;
-      margin-top: 6px;
-      font-size: 18px;
-      letter-spacing: 0.22em;
-      color: #d2b98a;
-    }
-  }
-
   &__divider {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 20px 0 18px;
+    margin: 10px 0 9px;
 
     span {
       flex: 1;
@@ -141,8 +87,8 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
   }
 
   &__register {
-    margin: 17px 0 0;
-    font-size: 13px;
+    margin: 6px 0 0;
+    font-size: 11px;
     text-align: center;
 
     a {
@@ -156,30 +102,18 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
   }
 
   @media (max-width: 620px) {
-    align-items: flex-start;
-    overflow: auto;
-    padding: 8px;
-    background-position: 44% center;
-
-    &__sigil {
-      top: 80px;
-      width: 150vw;
-    }
+    padding-top: 23svh;
+    background-position: center top;
 
     &__panel {
-      min-height: 850px;
-      padding: 80px 48px 52px;
-      background-size: 116% 100%;
-    }
-
-    &__brand {
-      margin-bottom: 30px;
+      width: calc(100% - 64px);
+      min-width: 0;
     }
   }
 
   @media (max-width: 390px) {
     &__panel {
-      padding-inline: 38px;
+      width: calc(100% - 48px);
     }
   }
 }
