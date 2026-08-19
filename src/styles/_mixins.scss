@@ -1,1 +1,13 @@
-// 占位，Task 2 填充
+// 内部用命名空间 v. 引用变量，避免与组件侧 as * 注入冲突
+@use './variables' as v;
+
+@mixin gold-glow($blur: 6px, $alpha: 0.35) {
+  text-shadow: 0 0 $blur rgba(212, 175, 55, $alpha);
+}
+
+@mixin focus-gold {
+  &:focus-within {
+    border-color: v.$gold;
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.35);
+  }
+}

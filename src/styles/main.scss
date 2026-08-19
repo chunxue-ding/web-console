@@ -5,7 +5,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #1a1612;
-  color: #b9ab8f;
-  font-family: 'Cinzel', 'Playfair Display', 'Times New Roman', serif;
+  font-family: $font-serif;
+  color: $text-muted;
+  background: radial-gradient(80% 60% at 50% 30%, #2b241c 0%, $page-bg 70%) $page-bg;
+}
+
+a {
+  color: $gold;
 }

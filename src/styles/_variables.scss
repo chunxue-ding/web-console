@@ -1,1 +1,15 @@
-// 占位，Task 2 填充
+// 调色板 —— 对照参考图（spec §5）
+$gold: #d4af37;          // 主金色：标题/边框
+$gold-bright: #ffd700;   // hover 高亮
+$gold-dim: #9a7b2d;      // 暗金：次要边框
+$page-bg: #1a1612;       // 页面背景
+$card-bg: #2a241d;       // 卡片底
+$card-bg-deep: #211c16;  // 卡片底(深)
+$input-bg: #e8dcc8;      // 输入框米色
+$input-text: #2a241d;    // 输入文字
+$purple: #5b3a8e;        // 按钮紫
+$purple-deep: #3f2866;   // 按钮紫(深)
+$error: #c0392b;         // 错误提示
+$text-muted: #b9ab8f;    // 次要文字
+$cream: #f2e8cf;         // 按钮文字
+$font-serif: 'Cinzel', 'Playfair Display', 'Times New Roman', serif;
