@@ -20,7 +20,7 @@ import RegisterForm from '@/components/auth/RegisterForm.vue'
   align-items: flex-start;
   justify-content: center;
   min-height: 100svh;
-  padding: 25.8svh 0 30px;
+  padding: 30svh 0 30px;
   background: #020707 url('@/assets/login-source/register-background.svg') center top / cover no-repeat fixed;
 
   &__panel {
@@ -40,7 +40,7 @@ import RegisterForm from '@/components/auth/RegisterForm.vue'
   }
 
   @media (max-width: 620px) {
-    padding-top: 25.8svh;
+    padding-top: 30svh;
 
     &__panel {
       width: min(calc(100% - 44px), max(42.5svh, 318px));
