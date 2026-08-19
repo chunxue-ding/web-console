@@ -2,5 +2,5 @@ node_modules/
 dist/
 .DS_Store
 *.local
-jimeng-*.png
-img.png
+login.png
+homepage.png
