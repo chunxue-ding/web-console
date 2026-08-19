@@ -150,6 +150,7 @@ withDefaults(
   }
 
   &.is-art-sign-in {
+    display: flex;
     width: 84%;
     margin-inline: auto;
     background-image: url('@/assets/login-source/login-submit-button.svg?v=3');
