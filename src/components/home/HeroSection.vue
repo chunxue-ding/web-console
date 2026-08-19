@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
 import GothicButton from '@/components/gothic/GothicButton.vue'
-
-const tip = ref(false)
 </script>
 
 <template>
@@ -16,8 +12,9 @@ const tip = ref(false)
         deals more than cards. Will you bet your chips<br />
         or your mind?
       </p>
-      <GothicButton class="hero__cta" @click="tip = true">ENTER THE TABLE</GothicButton>
-      <p v-if="tip" class="hero__tip" role="status">牌桌系统即将开放</p>
+      <RouterLink class="hero__cta-link" to="/game">
+        <GothicButton class="hero__cta">ENTER THE TABLE</GothicButton>
+      </RouterLink>
     </div>
   </section>
 </template>
@@ -68,10 +65,9 @@ const tip = ref(false)
     font-size: 15px;
   }
 
-  &__tip {
-    margin: 12px 0 0;
-    font-size: 13px;
-    color: $gold;
+  &__cta-link {
+    display: inline-block;
+    text-decoration: none;
   }
 
   @media (max-width: 760px) {

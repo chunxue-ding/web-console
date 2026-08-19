@@ -19,6 +19,13 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    proxy: { '/api': 'http://localhost:8888' },
+    proxy: {
+      '/api': 'http://localhost:8888',
+      '/game-api': {
+        target: 'http://localhost:8890',
+        ws: true,
+        rewrite: (path) => path.replace(/^\/game-api/, '/api'),
+      },
+    },
   },
 })

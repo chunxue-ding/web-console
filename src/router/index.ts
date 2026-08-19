@@ -32,6 +32,12 @@ const router = createRouter({
       component: () => import('@/views/HomeView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/game',
+      name: 'game',
+      component: () => import('@/views/GameView.vue'),
+      meta: { requiresAuth: true },
+    },
   ],
 })
 
