@@ -90,10 +90,11 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
   &__brand {
     margin: 0 0 36px;
     text-align: center;
+    transform: translateY(-10px);
 
     h1 {
       margin: 0;
-      font-size: clamp(32px, 4vw, 46px);
+      font-size: clamp(28px, 3.5vw, 40px);
       letter-spacing: 0.07em;
       line-height: 0.95;
       color: #e2d3b1;
@@ -104,8 +105,8 @@ import PasswordSignInForm from '@/components/auth/PasswordSignInForm.vue'
 
     span {
       display: block;
-      margin-top: 8px;
-      font-size: 21px;
+      margin-top: 6px;
+      font-size: 18px;
       letter-spacing: 0.22em;
       color: #d2b98a;
     }
