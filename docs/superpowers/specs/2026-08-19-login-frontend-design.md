@@ -11,10 +11,11 @@
 **范围内**：
 - 登录页（参考图布局：密码登录 + 邀请码登录双区块）
 - 注册页（邮箱+密码+邀请码）
-- 用户信息页（验证 token 闭环 + 登出）
+- 登录后主页（参照 `homepage.png`：顶栏导航+用户区/登出、Hero、三特性卡、Footer；页面加载调 `GET /users/me` 验证 token。2026-08-19 修订：原"极简用户信息页"升级为主页）
 
 **范围外**：
 - 忘记密码（后端无接口；登录页保留链接视觉，点击提示"暂未开放"）
+- 主页的牌桌/社区等真实功能（ENTER THE TABLE 与 ABOUT/GAMEPLAY 等导航先占位提示"即将开放"）
 - 单元测试（验证期 YAGNI，以浏览器手工验收为准）
 - 生产部署配置（开发期用 Vite 代理，生产由 nginx 同源代理，另行处理）
 
@@ -64,9 +65,9 @@ web-console/
 | 路径 | 页面 | 守卫 |
 |---|---|---|
 | `/` | 重定向 `/login` | — |
-| `/login` | 登录页 | 已登录 → `/me` |
-| `/register` | 注册页 | 已登录 → `/me` |
-| `/me` | 用户信息页 | 未登录 → `/login` |
+| `/login` | 登录页 | 已登录 → `/home` |
+| `/register` | 注册页 | 已登录 → `/home` |
+| `/home` | 主页（homepage.png） | 未登录 → `/login` |
 
 ## 5. 页面设计（对照参考图）
 
@@ -89,7 +90,12 @@ web-console/
 
 **RegisterView**：同款卡片，邮箱+密码+邀请码+REGISTER，附 "Already registered? Go back to Sign In"。
 
-**MeView**：avatar_color 色块 + name + email + LOGOUT；onMounted 调 `GET /users/me` 刷新 user；401 由拦截器统一跳登录。
+**HomeView（登录后主页，参照 homepage.png）**：`requiresAuth`。
+- 顶栏（HomeHeader）：左导航 HOME/ABOUT/GAMEPLAY/LURE/NEWS/CONTACT（占位提示"即将开放"），中间 CTHULHU POKER logo，右侧用户区（avatar_color 色点 + 昵称 + LOGOUT）
+- Hero（HeroSection）：大标题 "POKER IS NOT A GAME OF CHANCE. / IT'S A TEST OF SANITY."（第二行紫色）+ 斜体副文 + ENTER THE TABLE 按钮（点击提示"牌桌系统即将开放"）；背景用 CSS 渐变近似风暴海洋氛围，不嵌外链位图
+- 三特性卡（FeatureCards）：COSMIC HORROR POKER / SANITY IS YOUR CURRENCY / UNVEIL THE MYTHOS，内联 SVG 简笔图标 + 说明文字，金边 hover
+- Footer（SiteFooter）：FOLLOW US / JOIN THE COMMUNITY 占位
+- onMounted 调 `GET /users/me` 刷新 user（token 闭环）；401 由拦截器统一跳登录；LOGOUT 调后端后清会话回 `/login`
 
 ## 6. API 对接
 
@@ -144,8 +150,9 @@ Pinia `auth` store：
 ## 9. 验收（浏览器手工）
 
 后端 `make run`（:8888）+ 前端 `npm run dev`（:5173），走通：
-1. 注册：email+密码≥8位+有效邀请码 → 成功跳 /me 显示 user
-2. 密码登录 → 成功跳 /me；错误密码 → 100004 提示
+1. 注册：email+密码≥8位+有效邀请码 → 成功跳 /home，顶栏显示昵称/头像色点
+2. 密码登录 → 成功跳 /home；错误密码 → 100004 提示
 3. 邀请码登录（新邮箱）→ 成功即注册，is_new_user=true
-4. 无效邀请码 → 100002 提示；未登录访问 /me → 跳 /login；LOGOUT → 回 /login
-5. UI 与参考图风格对照走查（布局/配色/两区块/金边）
+4. 无效邀请码 → 100002 提示；未登录访问 /home → 跳 /login；顶栏 LOGOUT → 回 /login 且 wc_token/wc_user 清空
+5. 主页 ENTER THE TABLE 与导航项 → 提示"即将开放"；onMounted 调 /users/me（token 闭环）
+6. UI 与参考图风格对照走查：登录页（布局/配色/两区块/金边）+ 主页（顶栏/Hero/三卡/Footer 对照 homepage.png）

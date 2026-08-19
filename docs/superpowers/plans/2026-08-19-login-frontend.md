@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-08-19-login-frontend-design.md`
 
+> **2026-08-19 范围修订**（用户确认）：登录后页面从"极简用户信息页"升级为按 `homepage.png` 的完整主页。路由 `/me` 改为 `/home`；Task 5 增加 Step 0 做路由迁移；Task 5/6 登录成功跳转目标改为 `/home`；Task 7 重写为主页（HomeHeader/HeroSection/FeatureCards/SiteFooter + HomeView + README）。Task 3/4 已按旧计划交付 `/me`，属预期历史，由 Task 5 Step 0 迁移。
+
 ## Global Constraints
 
 - 端口：前端 dev :5173，后端 :8888；Vite 代理 `'/api' → http://localhost:8888`
@@ -997,10 +999,37 @@ git add -A && git commit -m "feat: axios 封装（错误码中文映射/401 清�
 **Files:**
 - Create: `src/utils/validate.ts`, `src/components/auth/PasswordSignInForm.vue`, `src/components/auth/InviteCodeForm.vue`
 - Modify: `src/views/LoginView.vue`（完整实现）
+- Modify: `src/router/index.ts`（范围修订：/me → /home）
+- Delete: `src/views/MeView.vue`（Task 4 探针随文件移除）
+- Create: `src/views/HomeView.vue`（占位，Task 7 完整实现）
 
 **Interfaces:**
 - Consumes: `GothicCard/GothicInput/GothicButton`（Task 2）、`login/inviteLogin`（Task 4）、`useAuthStore().setSession`（Task 3）、`ApiError`
-- Produces: `validEmail(v: string): boolean`、`validPassword(pw: string): boolean`（`utils/validate.ts`，RegisterForm 也用）
+- Produces: `validEmail(v: string): boolean`、`validPassword(pw: string): boolean`（`utils/validate.ts`，RegisterForm 也用）；`/home` 路由与 `HomeView.vue`（Step 0 迁移）
+
+- [ ] **Step 0: 路由迁移 /me → /home（范围修订）**
+
+修改 `src/router/index.ts`：`/me` 路由整段替换为
+
+```ts
+    {
+      path: '/home',
+      name: 'home',
+      component: () => import('@/views/HomeView.vue'),
+      meta: { requiresAuth: true },
+    },
+```
+
+守卫中 `return { name: 'me' }` 改为 `return { name: 'home' }`。
+删除 `src/views/MeView.vue`（Task 4 的临时探针随文件一并移除），新建占位 `src/views/HomeView.vue`：
+
+```vue
+<template>
+  <main class="home-placeholder"><h1>Home</h1></main>
+</template>
+```
+
+验证：`npm run build` 通过。
 
 - [ ] **Step 1: 写 `src/utils/validate.ts`（规则同后端 authx.go）**
 
@@ -1048,7 +1077,7 @@ async function submit(): Promise<void> {
   try {
     const resp = await login(form.email.trim(), form.password)
     auth.setSession(resp.token, resp.user)
-    void router.push('/me')
+    void router.push('/home')
   } catch (e) {
     errors.form = e instanceof ApiError ? e.message : '服务异常，请稍后重试'
   } finally {
@@ -1152,7 +1181,7 @@ async function submit(): Promise<void> {
   try {
     const resp = await inviteLogin(form.email.trim(), form.inviteCode.trim())
     auth.setSession(resp.token, resp.user)
-    void router.push('/me')
+    void router.push('/home')
   } catch (e) {
     errors.form = e instanceof ApiError ? e.message : '服务异常，请稍后重试'
   } finally {
@@ -1303,9 +1332,9 @@ Expected: 通过
 1. 布局对照参考图：金色发光标题、上密码区块、菱形分隔、下邀请码区块、底部注册链接
 2. 空提交 → 两处中文就地校验提示；非法邮箱 → "请输入正确的邮箱"
 3. 密码登录（已注册邮箱）+ 错误密码 → 按钮转 loading → 显示 "邮箱或密码错误"
-4. 邀请码登录（**新邮箱** + `etc/user-api.yaml` 里的有效邀请码）→ 跳 `/me`（占位页）；Console 里 `localStorage.getItem('wc_token')` 非空
+4. 邀请码登录（**新邮箱** + `etc/user-api.yaml` 里的有效邀请码）→ 跳 `/home`（占位页）；Console 里 `localStorage.getItem('wc_token')` 非空
 5. 无效邀请码 → "邀请码无效"
-6. 登录成功后再访问 `/login` → 自动跳 `/me`（guestOnly）
+6. 登录成功后再访问 `/login` → 自动跳 `/home`（guestOnly）
 7. "Forgot your password?" 点击 → 显示 "功能暂未开放，请联系管理员重置"
 
 - [ ] **Step 7: Commit**
@@ -1357,7 +1386,7 @@ async function submit(): Promise<void> {
   try {
     const resp = await register(form.email.trim(), form.password, form.inviteCode.trim())
     auth.setSession(resp.token, resp.user)
-    void router.push('/me')
+    void router.push('/home')
   } catch (e) {
     errors.form = e instanceof ApiError ? e.message : '服务异常，请稍后重试'
   } finally {
@@ -1473,7 +1502,7 @@ Expected: 通过
 
 从 `/login` 点 "Register a new account →" 到 `/register`：
 1. 密码输 7 位 → "密码至少 8 位"（不发请求）
-2. 新邮箱 + 密码≥8 + 有效邀请码 → 注册成功直接跳 `/me`（占位）
+2. 新邮箱 + 密码≥8 + 有效邀请码 → 注册成功直接跳 `/home`（占位）
 3. 用已注册邮箱再注册 → "该邮箱已注册"（100003）
 4. "Go back to Sign In" → 回 `/login`
 5. 用刚注册的邮箱在 `/login` 密码登录 → 成功跳 `/me`
@@ -1486,41 +1515,34 @@ git add -A && git commit -m "feat: 注册页（邮箱+密码+邀请码，密码�
 
 ---
 
-### Task 7: 用户信息页、登出与 README
+### Task 7: 登录后主页（homepage.png）与 README
 
 **Files:**
-- Modify: `src/views/MeView.vue`（完整实现，移除 Task 4 探针）
+- Modify: `src/views/HomeView.vue`（完整实现，覆盖 Task 5 的占位）
+- Create: `src/components/home/HomeHeader.vue`, `src/components/home/HeroSection.vue`, `src/components/home/FeatureCards.vue`, `src/components/home/SiteFooter.vue`
 - Create: `README.md`
 
 **Interfaces:**
-- Consumes: `me/logout`（Task 4）、`useAuthStore`（Task 3）、Gothic 组件（Task 2）
+- Consumes: `me/logout`（Task 4）、`useAuthStore()`（Task 3）、Gothic 组件（Task 2）、`/home` 路由（Task 5 Step 0）
+- Produces: 登录后主页；顶栏用户区（avatar 色点+昵称+LOGOUT）；ENTER THE TABLE 与导航项占位提示"即将开放"
 
-- [ ] **Step 1: 写 `src/views/MeView.vue`（完整版，覆盖）**
+- [ ] **Step 1: 写 `src/components/home/HomeHeader.vue`**
 
 ```vue
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { logout, me } from '@/api/auth'
+import { logout } from '@/api/auth'
 import GothicButton from '@/components/gothic/GothicButton.vue'
-import GothicCard from '@/components/gothic/GothicCard.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 const router = useRouter()
 const loading = ref(false)
-const loadError = ref('')
+const comingSoon = ref('')
 
-onMounted(async () => {
-  try {
-    const resp = await me()
-    auth.setUser(resp.user)
-  } catch {
-    // 401 已由拦截器处理跳转；此处仅提示其余错误
-    loadError.value = '用户信息加载失败，请刷新重试'
-  }
-})
+const NAV_ITEMS = ['HOME', 'ABOUT', 'GAMEPLAY', 'LURE', 'NEWS', 'CONTACT'] as const
 
 async function onLogout(): Promise<void> {
   loading.value = true
@@ -1537,101 +1559,420 @@ async function onLogout(): Promise<void> {
 </script>
 
 <template>
-  <div class="me-page">
-    <GothicCard class="me-page__card">
-      <h1 class="me-page__title">CTHULHU POKER</h1>
+  <header class="home-header">
+    <nav class="home-header__nav">
+      <a
+        v-for="item in NAV_ITEMS"
+        :key="item"
+        class="home-header__link"
+        @click="comingSoon = item"
+      >{{ item }}</a>
+    </nav>
 
-      <p v-if="loadError" class="me-page__error">{{ loadError }}</p>
+    <div class="home-header__logo" aria-hidden="true">
+      <span class="home-header__logo-main">CTHULHU</span>
+      <span class="home-header__logo-sub">POKER</span>
+    </div>
 
-      <div
-        class="me-page__avatar"
-        :style="{ background: auth.user?.avatar_color || '#5b3a8e' }"
-        aria-hidden="true"
-      >
-        {{ (auth.user?.name || '?').charAt(0).toUpperCase() }}
-      </div>
-
-      <p class="me-page__name">{{ auth.user?.name ?? '…' }}</p>
-      <p class="me-page__email">{{ auth.user?.email ?? '' }}</p>
-      <p class="me-page__pw">
-        {{ auth.user?.has_password ? '已设置密码' : '未设置密码（邀请码账号）' }}
-      </p>
-
-      <GothicButton block :loading="loading" @click="onLogout">LOGOUT</GothicButton>
-    </GothicCard>
-  </div>
+    <div class="home-header__user">
+      <i class="home-header__avatar" :style="{ background: auth.user?.avatar_color || '#5b3a8e' }" />
+      <span class="home-header__name">{{ auth.user?.name ?? '…' }}</span>
+      <GothicButton variant="outline" :loading="loading" @click="onLogout">LOGOUT</GothicButton>
+    </div>
+  </header>
+  <p v-if="comingSoon" class="home-header__tip">{{ comingSoon }} — 即将开放</p>
 </template>
 
 <style lang="scss" scoped>
-.me-page {
-  display: flex;
+.home-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 24px;
+  gap: 16px;
+  padding: 14px 28px;
+  background: rgba(26, 22, 18, 0.92);
+  border-bottom: 1px solid $gold-dim;
 
-  &__card {
-    width: 100%;
-    max-width: 420px;
-    text-align: center;
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
   }
 
-  &__title {
-    margin: 0 0 22px;
-    font-size: 28px;
+  &__link {
+    font-size: 12px;
     letter-spacing: 0.16em;
-    color: $gold;
-    @include gold-glow(8px, 0.45);
+    color: $cream;
+    cursor: pointer;
+
+    &:hover {
+      color: $gold;
+    }
   }
 
-  &__error {
-    margin: 0 0 12px;
-    font-size: 13px;
-    color: $error;
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+
+    &-main {
+      font-size: 20px;
+      letter-spacing: 0.2em;
+      color: $gold;
+      @include gold-glow(6px, 0.4);
+    }
+
+    &-sub {
+      font-size: 11px;
+      letter-spacing: 0.5em;
+      color: $purple;
+    }
+  }
+
+  &__user {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
   }
 
   &__avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 14px;
-    font-size: 28px;
-    font-weight: 700;
-    color: $cream;
-    border: 2px solid $gold;
+    width: 14px;
+    height: 14px;
+    border: 1px solid $gold;
     border-radius: 50%;
   }
 
   &__name {
-    margin: 0 0 4px;
-    font-size: 18px;
-    color: $cream;
+    max-width: 120px;
+    overflow: hidden;
+    font-size: 13px;
+    color: $text-muted;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  &__email {
-    margin: 0 0 6px;
+  &__tip {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    z-index: 11;
+    margin: 0;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: $gold;
+    background: rgba(33, 28, 22, 0.95);
+    border: 1px solid $gold-dim;
+    border-radius: 4px;
+    transform: translateX(-50%);
+  }
+}
+</style>
+```
+
+- [ ] **Step 2: 写 `src/components/home/HeroSection.vue`**
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+import GothicButton from '@/components/gothic/GothicButton.vue'
+
+const tip = ref(false)
+</script>
+
+<template>
+  <section class="hero">
+    <h1 class="hero__title">POKER IS NOT A<br />GAME OF CHANCE.</h1>
+    <p class="hero__title hero__title--accent">IT'S A TEST OF SANITY.</p>
+    <p class="hero__sub">
+      “In the shadows of R'lyeh, every hand could be your last.<br />
+      Will you fold, or will you bet your sanity?”
+    </p>
+    <GothicButton class="hero__cta" @click="tip = true">ENTER THE TABLE</GothicButton>
+    <p v-if="tip" class="hero__tip">牌桌系统即将开放</p>
+  </section>
+</template>
+
+<style lang="scss" scoped>
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 24px 88px;
+  text-align: center;
+  // CSS 近似 homepage.png 风暴海洋氛围：紫色天光 + 底部暗潮（不嵌位图）
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(91, 58, 142, 0.35) 0%, transparent 70%),
+    radial-gradient(90% 60% at 50% 100%, rgba(20, 26, 34, 0.9) 0%, transparent 70%),
+    linear-gradient(180deg, $page-bg 0%, #12100d 100%);
+
+  &__title {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 5vw, 44px);
+    letter-spacing: 0.1em;
+    line-height: 1.25;
+    color: $cream;
+
+    &--accent {
+      color: $purple;
+    }
+  }
+
+  &__sub {
+    margin: 6px 0 30px;
     font-size: 14px;
+    font-style: italic;
+    line-height: 1.7;
     color: $text-muted;
   }
 
-  &__pw {
-    margin: 0 0 22px;
-    font-size: 12px;
+  &__cta {
+    padding: 14px 40px;
+    font-size: 15px;
+  }
+
+  &__tip {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: $gold;
+  }
+}
+</style>
+```
+
+- [ ] **Step 3: 写 `src/components/home/FeatureCards.vue`**
+
+```vue
+<script setup lang="ts">
+interface Feature {
+  title: string
+  text: string
+  icon: 'cards' | 'eye' | 'book'
+}
+
+const FEATURES: Feature[] = [
+  {
+    title: 'COSMIC HORROR POKER',
+    text: 'Classic poker with a twisted twist—play against eldritch opponents and win (or lose) your mind.',
+    icon: 'cards',
+  },
+  {
+    title: 'SANITY IS YOUR CURRENCY',
+    text: 'Manage your sanity, bluff your foes, and the game will test you.',
+    icon: 'eye',
+  },
+  {
+    title: 'UNVEIL THE MYTHOS',
+    text: 'Discover hidden lore and ancient secrets as you play—every hand reveals a piece of the puzzle.',
+    icon: 'book',
+  },
+]
+</script>
+
+<template>
+  <section class="features">
+    <article v-for="f in FEATURES" :key="f.title" class="features__card">
+      <span class="features__icon" aria-hidden="true">
+        <svg
+          v-if="f.icon === 'cards'"
+          viewBox="0 0 24 24"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="5" width="11" height="15" rx="1.5" />
+          <path d="M16 3.5 21 5l-3 14" />
+        </svg>
+        <svg
+          v-else-if="f.icon === 'eye'"
+          viewBox="0 0 24 24"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <svg
+          v-else
+          viewBox="0 0 24 24"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      </span>
+      <h2 class="features__title">{{ f.title }}</h2>
+      <p class="features__text">{{ f.text }}</p>
+    </article>
+  </section>
+</template>
+
+<style lang="scss" scoped>
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1080px;
+  padding: 56px 24px 72px;
+  margin: 0 auto;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__card {
+    padding: 30px 24px;
+    text-align: center;
+    background: rgba(42, 36, 29, 0.6);
+    border: 1px solid $gold-dim;
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      border-color: $gold;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    margin-bottom: 14px;
+    color: $gold;
+  }
+
+  &__title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    color: $gold;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
     color: $text-muted;
   }
 }
 </style>
 ```
 
-- [ ] **Step 2: 写 `README.md`**
+- [ ] **Step 4: 写 `src/components/home/SiteFooter.vue`**
+
+```vue
+<template>
+  <footer class="site-footer">
+    <span class="site-footer__label">FOLLOW US</span>
+    <i class="site-footer__divider" aria-hidden="true" />
+    <span class="site-footer__label">JOIN THE COMMUNITY</span>
+  </footer>
+</template>
+
+<style lang="scss" scoped>
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 26px 24px;
+  border-top: 1px solid $gold-dim;
+
+  &__label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: $text-muted;
+  }
+
+  &__divider {
+    width: 6px;
+    height: 6px;
+    background: $gold;
+    transform: rotate(45deg);
+  }
+}
+</style>
+```
+
+- [ ] **Step 5: 写 `src/views/HomeView.vue`（完整版，覆盖占位）**
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+import { me } from '@/api/auth'
+import FeatureCards from '@/components/home/FeatureCards.vue'
+import HomeHeader from '@/components/home/HomeHeader.vue'
+import HeroSection from '@/components/home/HeroSection.vue'
+import SiteFooter from '@/components/home/SiteFooter.vue'
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
+const loadError = ref('')
+
+// token 闭环：进入主页刷新一次用户信息；401 由拦截器跳登录
+onMounted(async () => {
+  try {
+    const resp = await me()
+    auth.setUser(resp.user)
+  } catch {
+    loadError.value = '用户信息加载失败，请刷新重试'
+  }
+})
+</script>
+
+<template>
+  <div class="home-page">
+    <HomeHeader />
+    <p v-if="loadError" class="home-page__error">{{ loadError }}</p>
+    <HeroSection />
+    <FeatureCards />
+    <SiteFooter />
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.home-page {
+  min-height: 100vh;
+
+  &__error {
+    margin: 0;
+    padding: 10px 24px;
+    font-size: 13px;
+    text-align: center;
+    color: $error;
+  }
+}
+</style>
+```
+
+- [ ] **Step 6: 写 `README.md`**
 
 ```markdown
-# web-console —— 登录前端（Vue 3）
+# web-console —— CTHULHU POKER 前端（Vue 3）
 
-CTHULHU POKER 哥特风登录前端：登录（密码/邀请码双区块）+ 注册 + 用户信息页。
+哥特风前端：登录（密码/邀请码双区块）+ 注册 + 登录后主页（顶栏/Hero/特性卡/Footer）。
 设计文档：`docs/superpowers/specs/2026-08-19-login-frontend-design.md`
+参考图：`login.png`（登录页）、`homepage.png`（主页，不入库）
 后端：`/Users/dn/user`（go-zero，:8888）
 
 ## 快速开始
@@ -1658,24 +1999,25 @@ make run      # :8888
 - `npm run preview` 预览构建产物
 ```
 
-- [ ] **Step 3: 构建验证**
+- [ ] **Step 7: 构建验证**
 
 Run: `npm run build`
 Expected: 通过
 
-- [ ] **Step 4: 全量验收（spec §9，需后端）**
+- [ ] **Step 8: 全量验收（spec §9 修订版，需后端）**
 
 `npm run dev` 逐条走查：
-1. 注册：email + 密码≥8 + 有效邀请码 → 成功跳 `/me`，显示昵称/邮箱/头像色块
-2. 密码登录 → 成功跳 `/me`；错误密码 → "邮箱或密码错误"（100004）
-3. 邀请码登录（新邮箱）→ 成功即注册跳 `/me`（后端 `is_new_user=true`，前端同流程）
-4. 无效邀请码 → "邀请码无效"（100002）；未登录访问 `/me` → 跳 `/login`；LOGOUT → 回 `/login` 且 `localStorage` 的 `wc_token/wc_user` 清空，回访 `/me` 被挡
-5. UI 与参考图风格对照：居中金边卡片、金色发光标题、双区块布局、紫底金边按钮、米色输入框
+1. 注册：email + 密码≥8 + 有效邀请码 → 成功跳 `/home`，顶栏显示昵称/头像色点
+2. 密码登录 → 成功跳 `/home`；错误密码 → "邮箱或密码错误"（100004）
+3. 邀请码登录（新邮箱）→ 成功即注册跳 `/home`（后端 `is_new_user=true`）
+4. 无效邀请码 → "邀请码无效"（100002）；未登录访问 `/home` → 跳 `/login`；顶栏 LOGOUT → 回 `/login` 且 `wc_token/wc_user` 清空，回访 `/home` 被挡
+5. ENTER THE TABLE 与导航项 → "即将开放"提示；Network 里 `/users/me` 被调用（token 闭环）
+6. UI 对照走查：登录页对照 `login.png`（布局/配色/双区块/金边），主页对照 `homepage.png`（顶栏/Hero/三卡/Footer）
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 9: Commit**
 
 ```bash
-git add -A && git commit -m "feat: 用户信息页与登出，README 快速开始"
+git add -A && git commit -m "feat: 登录后主页（顶栏/Hero/特性卡/Footer）与 README"
 ```
 
 ---
