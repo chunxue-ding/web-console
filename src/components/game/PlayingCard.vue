@@ -10,8 +10,15 @@ const props = defineProps<{
 }>()
 
 const imageFailed = ref(false)
-const suits = ['clubs', 'diamonds', 'hearts', 'spades'] as const
 const symbols = ['♣', '♦', '♥', '♠'] as const
+
+// src/assets/cards:card_r{0-3}_c{0-12}.png(r0=♠ r1=♥ r2=♦ r3=♣;c0=A … c12=K)+ back.png。
+// 后端 Suit 0=♣ 1=♦ 2=♥ 3=♠ → r = 3 - suit;Rank 2-14(A=14)→ c = (rank - 1) % 13。
+const cardImages = Object.fromEntries(
+  Object.entries(import.meta.glob('@/assets/cards/*.png', { eager: true, import: 'default' })).map(
+    ([path, url]) => [path.split('/').pop() as string, url as string],
+  ),
+) as Record<string, string>
 
 const rankLabel = computed(() => {
   if (!props.card) return ''
@@ -19,8 +26,8 @@ const rankLabel = computed(() => {
 })
 
 const assetUrl = computed(() => {
-  if (props.hidden || !props.card) return '/cards/spades_back.png'
-  return `/cards/${suits[props.card.suit]}_${rankLabel.value}.png`
+  if (props.hidden || !props.card) return cardImages['back.png']
+  return cardImages[`card_r${3 - props.card.suit}_c${(props.card.rank - 1) % 13}.png`]
 })
 
 const isRed = computed(() => props.card?.suit === 1 || props.card?.suit === 2)
@@ -52,6 +59,14 @@ watch(() => [props.card?.rank, props.card?.suit, props.hidden], () => {
 
   &--compact {
     width: 50px;
+  }
+
+  &--back {
+    background: #1a0a2e;
+
+    img {
+      object-fit: contain;
+    }
   }
 
   img {
