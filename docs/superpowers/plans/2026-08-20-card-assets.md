@@ -151,10 +151,10 @@ watch(() => [props.card?.rank, props.card?.suit, props.hidden], () => {
 ```bash
 npm run build
 ls dist/assets | grep -c '^card_r'
-ls dist/assets | grep -c '^back\.'
+ls dist/assets | grep -c '^back-'
 ```
 
-(`^back\.` 带点,避免误计 `login-source/background.png` 的产物 `background.*.png`。)
+(Vite 6 默认产物名是 `原名-[hash].png` 短横线分隔,如 `back-3Dwn0uco.png`;`^back-` 避免误计 `login-source/background.png` 的产物。原写法 `^back\.` 假设了点分隔,是计划笔误,执行时已修正。)
 
 Expected: build 通过;`52`;`1`(Vite 产物名为 `原名.[hash].png`)。
 
