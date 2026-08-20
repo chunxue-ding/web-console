@@ -235,6 +235,7 @@ onUnmounted(() => {
       <div class="vault-panel">
         <img :src="threePlayerComplete" alt="" />
         <div><b>{{ room.vaults }}</b><small>/ 3 VAULTS</small></div>
+        <div><b>{{ room.pot }}</b><small>POT</small></div>
       </div>
 
       <div class="table-status">
@@ -255,6 +256,10 @@ onUnmounted(() => {
               <b>{{ player.name }}</b>
               <span>{{ player.is_bot ? 'BOT' : player.id === room.host_id ? 'HOST' : player.id === auth.user?.id ? 'YOU' : 'PLAYER' }}</span>
             </div>
+          </div>
+          <div class="table-seat__coins">
+            <small>COINS</small>
+            <b>{{ player.is_bot ? '∞' : (player.balance ?? '—') }}</b>
           </div>
           <button
             v-if="room.status === 'lobby' && isHost && player.is_bot"
@@ -317,6 +322,9 @@ onUnmounted(() => {
 
         <template v-else>
           <p>{{ room.winner === 'gang' ? 'Three vaults opened. The gang has won.' : 'Three alarms sounded. The city has won.' }}</p>
+          <p v-if="room.winner === 'gang' && room.payout" class="table-actions__payout">
+            TREASURE {{ room.payout.total }} · EACH {{ room.payout.each }}
+          </p>
           <GothicButton @click="leaveTable">RETURN TO THE GATE</GothicButton>
         </template>
       </div>
@@ -627,6 +635,16 @@ onUnmounted(() => {
   &__identity span, &__state { margin-top: 4px; font-size: clamp(5px, 0.46vw, 8px); letter-spacing: 0.19em; color: #8f7a58; }
   &__state { display: block; text-align: right; }
   &__state.is-ready { color: #77ae8b; }
+  &__coins {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 6px;
+    font-family: inherit;
+
+    small { font-size: 10px; letter-spacing: 0.18em; opacity: 0.55; }
+    b { font-size: 15px; color: #e8c56a; }
+  }
   &__cards { position: absolute; top: 108%; left: 50%; display: flex; gap: 4%; transform: translateX(-50%); }
   &__cards :deep(.playing-card) { width: clamp(29px, 3.4vw, 58px); }
   &--3 .table-seat__cards { top: auto; right: -96%; bottom: 0; left: auto; transform: none; }
@@ -671,6 +689,13 @@ onUnmounted(() => {
   p { flex-basis: 100%; margin: 0; font-size: clamp(7px, 0.72vw, 12px); letter-spacing: 0.12em; color: #c3a875; }
   strong { color: $gold; }
   :deep(.gothic-button) { min-height: clamp(26px, 3vw, 46px); padding: 0 clamp(8px, 1.1vw, 18px); font-size: clamp(6px, 0.55vw, 9px); }
+}
+
+.table-actions p.table-actions__payout {
+  margin: 4px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #e8c56a;
 }
 
 .chips { display: flex; gap: 10px; }

@@ -26,6 +26,7 @@ export interface GamePlayer {
   confirmed: boolean
   hole_cards?: PokerCard[]
   best_hand?: PokerHand
+  balance?: number | null
 }
 
 export interface GameRoom {
@@ -40,6 +41,8 @@ export interface GameRoom {
   alarms: number
   round_succeeded?: boolean
   winner?: 'gang' | 'alarm'
+  pot: number
+  payout?: { total: number; each: number }
   version: number
 }
 
