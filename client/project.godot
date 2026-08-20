@@ -23,3 +23,4 @@ renderer/rendering_method.mobile="gl_compatibility"
 
 Session="*res://autoload/session.gd"
 SceneManager="*res://autoload/scene_manager.gd"
+Http="*res://scripts/api/http.gd"
