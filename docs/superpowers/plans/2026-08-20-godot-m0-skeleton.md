@@ -536,9 +536,13 @@ func request_json(method: int, url: String, body: Dictionary = {}) -> Dictionary
 	var http := HTTPRequest.new()
 	http.timeout = TIMEOUT_SECONDS
 	add_child(http)
+	# 经节点路径取 autoload（-s 测试模式下裸 autoload 标识符无法编译，
+	# 与 scene_manager.gd 同一惯用法；应用运行时语义等价）
+	var session := get_node_or_null("/root/Session")
+	var token := String(session.token) if session != null else ""
 	var headers := PackedStringArray(["Content-Type: application/json"])
-	if Session.token != "":
-		headers.append("Authorization: Bearer " + Session.token)
+	if token != "":
+		headers.append("Authorization: Bearer " + token)
 	var payload := JSON.stringify(body) if method != HTTPClient.METHOD_GET else ""
 	var err := http.request(method, url, headers, payload)
 	if err != OK:
@@ -554,8 +558,11 @@ func request_json(method: int, url: String, body: Dictionary = {}) -> Dictionary
 	if typeof(data) != TYPE_DICTIONARY:
 		data = {}
 	if status == 401:
-		Session.clear()
-		SceneManager.goto("login")
+		if session != null:
+			session.clear()
+			var scene_manager := get_node_or_null("/root/SceneManager")
+			if scene_manager != null:
+				scene_manager.goto("login")
 		return {"ok": false, "code": 401, "error": message_for(401)}
 	if status != 200:
 		return {"ok": false, "code": -1, "error": message_for(int(data.get("code", -999)), String(data.get("message", "")))}
