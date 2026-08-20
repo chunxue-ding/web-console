@@ -61,19 +61,19 @@ watch(() => [props.card?.rank, props.card?.suit, props.hidden], () => {
     width: 50px;
   }
 
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   &--back {
     background: #1a0a2e;
 
     img {
       object-fit: contain;
     }
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 
   &__fallback {
