@@ -144,7 +144,7 @@ watch(() => [props.card?.rank, props.card?.suit, props.hidden], () => {
   }
 ```
 
-`.playing-card--back img` 的特异性高于现有 `.playing-card img`,卡背用 contain(0.667 的图进 0.6 容器,左右信箱区露 `#1a0a2e`,与卡背外缘同色);牌面维持 cover(0.593 vs 0.6,裁切 <1.5%)。
+`.playing-card--back img` 与现有 `.playing-card img` 特异性相等(均为一类一元素),二者靠源码顺序决胜——`&--back` 块必须放在纯 `img` 规则**之后**,`object-fit: contain` 才对卡背生效(原稿"特异性更高"的说法是错的;执行时按此修正,编译产物已验证顺序)。卡背用 contain(0.667 的图进 0.6 容器,左右信箱区露 `#1a0a2e`,与卡背外缘同色);牌面维持 cover(0.593 vs 0.6,裁切 <1.5%)。
 
 - [ ] **Step 3: 构建并断言产物**
 
